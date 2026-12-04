@@ -25,24 +25,34 @@ function formatRupiah(angka) {
 
 // Membuat satu kartu produk
 function createProductCard(product) {
-  const card = document.createElement("article");
-  card.className = "product-card";
+  // Pembungkus kolom: 1 kolom di HP, 2 di tablet, 3 di layar besar
+  const kolom = document.createElement("article");
+  kolom.className = "col-md-6 col-lg-4";
 
-  const nama = document.createElement("h3");
-  nama.textContent = product.nama;
+  const card = document.createElement("div");
+  card.className = "card h-100 shadow-sm";
 
-  const kategori = document.createElement("p");
+  const body = document.createElement("div");
+  body.className = "card-body d-flex flex-column gap-2";
+
+  const kategori = document.createElement("span");
+  kategori.className = "badge text-bg-secondary align-self-start";
   kategori.textContent = product.kategori;
 
+  const nama = document.createElement("h3");
+  nama.className = "h5 card-title mb-0";
+  nama.textContent = product.nama;
+
   const deskripsi = document.createElement("p");
+  deskripsi.className = "card-text mb-0";
   deskripsi.textContent = product.deskripsi;
 
   const harga = document.createElement("p");
-  harga.className = "price";
+  harga.className = "price mb-0";
   harga.textContent = formatRupiah(product.harga);
 
   const stok = document.createElement("p");
-  stok.className = "product-stock";
+  stok.className = "product-stock mb-0 mt-auto";
   if (product.stok === 0) {
     stok.textContent = "Stok habis";
     stok.classList.add("habis");
@@ -50,8 +60,10 @@ function createProductCard(product) {
     stok.textContent = "Stok: " + product.stok;
   }
 
-  card.append(nama, kategori, deskripsi, harga, stok);
-  return card;
+  body.append(kategori, nama, deskripsi, harga, stok);
+  card.append(body);
+  kolom.append(card);
+  return kolom;
 }
 
 // Membuat pesan kalau produk kosong

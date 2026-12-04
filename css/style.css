@@ -587,3 +587,23 @@ section:has(h2) {
 
 .product-stock.habis { color: #b3261e; font-weight: 600; }
 .empty-state { padding: 1rem; text-align: center; }
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-strong);
+  --bs-btn-hover-border-color: var(--color-primary-strong);
+  --bs-btn-active-bg: var(--color-primary-strong);
+  --bs-btn-active-border-color: var(--color-primary-strong);
+}
+
+.accordion {
+  --bs-accordion-active-bg: #fef3c7;
+  --bs-accordion-active-color: var(--color-primary-strong);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgb(139 90 43 / 25%);
+}
+
+.accordion-button:hover {
+  color: var(--color-primary-strong);
+  background-color: #fef3c7;
+}
