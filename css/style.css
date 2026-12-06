@@ -607,3 +607,9 @@ section:has(h2) {
   color: var(--color-primary-strong);
   background-color: #fef3c7;
 }
+
+/* Samakan lebar dan jarak isi produk.html dengan halaman lain (konsistensi, P07) */
+.page.container {
+  max-width: none;
+  padding-inline: 0;
+}
