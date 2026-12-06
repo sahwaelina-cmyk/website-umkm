@@ -57,6 +57,13 @@ fields.forEach((field) => {
   });
 });
 
+// Validasi langsung berjalan saat fokus meninggalkan kolom (feedback P12)
+fields.forEach((field) => {
+  field.addEventListener("blur", () => {
+    validasiField(field);
+  });
+});
+
 topikInputs.forEach((input) => {
   input.addEventListener("change", () => validasiRadio(topikInputs, "topik-error", "Pilih topik pertanyaan."));
 });
