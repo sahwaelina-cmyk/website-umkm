@@ -5,13 +5,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Dapur Mak Win - Website UMKM</title>
         <link rel="stylesheet" href="css/style.css" />
+        <script src="js/nav.js" defer></script>
     </head>
     <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <header class="site-header">
         <nav class="nav" aria-label="Navigasi utama">
             <a class="brand" href="index.html">Dapur Mak Win</a>
-            <ul>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-utama"><span aria-hidden="true">☰</span> Menu</button>
+            <ul id="menu-utama" class="nav-menu">
                 <li><a aria-current="page" href="index.html">Beranda</a></li>
                 <li><a href="tentang.html">Tentang Kami</a></li>
                 <li><a href="produk.html">Produk</a></li>
