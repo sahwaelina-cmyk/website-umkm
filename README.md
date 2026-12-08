@@ -93,7 +93,7 @@ Proyek dikembangkan bertahap dan riwayat Git dipertahankan. Beberapa tonggak pen
 - P14: integrasi Bootstrap 5 secara selektif.
 - Perbaikan sesuai masukan dosen: navbar konsisten, validasi saat fokus hilang, audio galeri, dan menu hamburger (commit `2e4083b`).
 
-**Commit versi final P15:** [ISI HASH COMMIT FINAL DI SINI]
+**Commit versi final P15:** `5b9126e`
 
 ## Catatan Pengujian
 
