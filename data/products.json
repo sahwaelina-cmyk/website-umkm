@@ -4,7 +4,8 @@
     "nama": "Nasi Kotak Komplit",
     "kategori": "Nasi Kotak",
     "harga": 20000,
-    "stok": 12,
+    "minPorsi": 10,
+    "ketersediaan": "Tersedia",
     "unggulan": true,
     "deskripsi": "Menu lengkap dengan lauk dan sayur, cocok untuk acara kantor."
   },
@@ -13,7 +14,8 @@
     "nama": "Paket Prasmanan",
     "kategori": "Prasmanan",
     "harga": 25000,
-    "stok": 4,
+    "minPorsi": 20,
+    "ketersediaan": "Tersedia",
     "unggulan": false,
     "deskripsi": "Cocok untuk hajatan dan arisan, minimal pemesanan 20 porsi."
   },
@@ -22,7 +24,8 @@
     "nama": "Paket Jajan Pasar",
     "kategori": "Jajan Pasar",
     "harga": 30000,
-    "stok": 0,
+    "minPorsi": 5,
+    "ketersediaan": "Habis",
     "unggulan": false,
     "deskripsi": "Satu dus berisi 10 jajan pasar untuk suguhan pertemuan santai."
   },
@@ -31,8 +34,19 @@
     "nama": "Paket Tester",
     "kategori": "Tester",
     "harga": 15000,
-    "stok": 8,
+    "minPorsi": 1,
+    "ketersediaan": "Tersedia",
     "unggulan": true,
     "deskripsi": "Paket kecil untuk mencoba menu Dapur Mak Win bagi pelanggan baru."
+  },
+  {
+    "id": "es-teh-manis",
+    "nama": "Es Teh Manis",
+    "kategori": "Minuman",
+    "harga": 4000,
+    "minPorsi": 20,
+    "ketersediaan": "Tersedia",
+    "unggulan": false,
+    "deskripsi": "Teh manis dingin dalam gelas plastik, pelengkap nasi kotak dan prasmanan."
   }
 ]

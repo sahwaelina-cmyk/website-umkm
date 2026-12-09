@@ -50,16 +50,20 @@ function createProductCard(product) {
   harga.className = "price mb-0";
   harga.textContent = formatRupiah(product.harga);
 
-  const stok = document.createElement("p");
-  stok.className = "product-stock mb-0 mt-auto";
-  if (product.stok === 0) {
-    stok.textContent = "Stok habis";
-    stok.classList.add("habis");
-  } else {
-    stok.textContent = "Stok: " + product.stok;
-  }
+  // Minimal pemesanan (khas katering)
+  const minPesan = document.createElement("p");
+  minPesan.className = "mb-0";
+  minPesan.textContent = "Minimal pesan: " + product.minPorsi + " porsi";
 
-  body.append(kategori, nama, deskripsi, harga, stok);
+  // Ketersediaan produk
+  const ketersediaan = document.createElement("p");
+  ketersediaan.className = "product-stock mb-0 mt-auto";
+  if (product.ketersediaan === "Habis") {
+    ketersediaan.classList.add("habis");
+  }
+  ketersediaan.textContent = "Ketersediaan: " + product.ketersediaan;
+
+  body.append(kategori, nama, deskripsi, harga, minPesan, ketersediaan);
   card.append(body);
   kolom.append(card);
   return kolom;
@@ -152,4 +156,5 @@ tombolFilter.forEach((button) => {
     applyFilter(event.currentTarget.dataset.filter);
   });
 });
+
 loadProducts();
