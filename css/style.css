@@ -1,18 +1,18 @@
 :root {
   /* Warna berbasis fungsi (variasi tema) */
-  --color-primary: #8b5a2b;
-  --color-primary-strong: #5f3b1a;
-  --color-accent: #d97706;
+  --color-primary: #2b6cb0;
+   --color-primary-strong: #1e4e82;
+  --color-accent: #d99a06;
   --color-success: #16a34a;
   --color-danger: #dc2626;
-
-  --color-text: #2f2118;
-  --color-muted: #6b5b52;
+  
+  --color-text: #1b2733;
+  --color-muted: #56677a;
   --color-surface: #ffffff;
-  --color-surface-soft: #fff8f0;
-  --color-border: #dccbbc;
-  --color-focus: #1d4ed8;
-
+  --color-surface-soft: #eef5fc;
+  --color-border: #cfe0f1;
+  --color-focus: #0f2a4a;
+  
   /* Spacing */
   --space-1: 0.5rem;
   --space-2: 0.75rem;
@@ -25,7 +25,7 @@
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.25rem;
-  --shadow-card: 0 0.5rem 1.5rem rgb(47 33 24 / 0.1);
+  --shadow-card: 0 0.5rem 1.5rem rgb(30 78 130 / 0.1);
 }
 
 *,
@@ -539,7 +539,7 @@ section:has(h2) {
 
 #produk-unggulan {
   font-weight: 700;
-  color: var(--color-primary, #6f3b1f);
+  color: var(--color-primary);
 }
 
 .filter-bar {
@@ -550,7 +550,7 @@ section:has(h2) {
 }
 
 .filter-button {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   background: #ffffff;
   color: #1f2937;
@@ -561,14 +561,14 @@ section:has(h2) {
 
 .filter-button:hover,
 .filter-button:focus-visible {
-  border-color: #2563eb;
-  outline: 3px solid rgb(37 99 235 / 20%);
+  border-color: var(--color-primary);
+  outline: 3px solid rgb(43 108 176 / 25%);
   outline-offset: 2px;
 }
 
 .filter-button.is-active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   color: #ffffff;
 }
 
@@ -583,7 +583,7 @@ section:has(h2) {
 
 .ghost-button {
   margin-top: 0.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   background: transparent;
   color: #1f2937;
@@ -650,7 +650,7 @@ section:has(h2) {
 .accordion {
   --bs-accordion-active-bg: #fef3c7;
   --bs-accordion-active-color: var(--color-primary-strong);
-  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgb(139 90 43 / 25%);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgb(43 108 176 / 25%);
 }
 
 .accordion-button:hover {
@@ -718,4 +718,38 @@ section:has(h2) {
     gap: var(--space-1);
     justify-content: space-between;
   }
+}
+
+/* ===== Hero: latar terang (override) ===== */
+.hero {
+  color: var(--color-text);
+  background: #dce9f7;
+}
+
+.hero .eyebrow {
+  color: var(--color-primary-strong);
+}
+
+.hero button {
+  color: #ffffff;
+  background: var(--color-primary);
+}
+
+.hero button:hover {
+  color: #ffffff;
+  background: var(--color-primary-strong);
+}
+
+/* ===== Pengganti warna krem (override) ===== */
+.nav a[aria-current="page"],
+.product-badge {
+  background: #dfe8f4;
+}
+
+.accordion {
+  --bs-accordion-active-bg: #dfe8f4;
+}
+
+.accordion-button:hover {
+  background-color: #dfe8f4;
 }
