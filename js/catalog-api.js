@@ -7,7 +7,6 @@ const produkUnggulan = document.querySelector("#produk-unggulan");
 const tombolFilter = document.querySelectorAll("[data-filter]");
 
 let products = [];
-let activeCategory = "Semua";
 
 // Mengatur pesan status di halaman
 function setStatus(state, message) {
@@ -130,7 +129,6 @@ async function loadProducts() {
 
 // Menyaring produk berdasarkan kategori
 function applyFilter(category) {
-  activeCategory = category;
 
   let filtered;
   if (category === "Semua") {
@@ -145,8 +143,12 @@ function applyFilter(category) {
 // Memasang klik pada tombol filter
 tombolFilter.forEach((button) => {
   button.addEventListener("click", (event) => {
-    tombolFilter.forEach((item) => item.classList.remove("is-active"));
+    tombolFilter.forEach((item) => {
+      item.classList.remove("is-active");
+      item.setAttribute("aria-pressed", "false");
+    });
     event.currentTarget.classList.add("is-active");
+    event.currentTarget.setAttribute("aria-pressed", "true");
     applyFilter(event.currentTarget.dataset.filter);
   });
 });
