@@ -5,6 +5,61 @@ const formFeedback = document.querySelector("#form-feedback");
 const fields = ["nama", "email", "telepon", "paket", "pesan", "setuju"].map((id) => document.querySelector(`#${id}`));
 const topikInputs = document.querySelectorAll('input[name="topik"]');
 const waktuInputs = document.querySelectorAll('input[name="waktu"]');
+const DATA_URL = "data/products.json";
+const paketSelect = document.querySelector("#paket");
+const jumlahInput = document.querySelector("#jumlah");
+const estimasi = document.querySelector("#estimasi");
+let produkList = [];
+
+function formatRupiah(angka) {
+  return "Rp" + angka.toLocaleString("id-ID");
+}
+
+function cariProduk() {
+  return produkList.find((produk) => produk.id === paketSelect.value);
+}
+
+async function muatPaket() {
+  try {
+    const response = await fetch(DATA_URL);
+    if (!response.ok) {
+      throw new Error("HTTP status " + response.status);
+    }
+    produkList = await response.json();
+
+    produkList.forEach((produk) => {
+      const opsi = document.createElement("option");
+      opsi.value = produk.id;
+      opsi.textContent = produk.nama + " - " + formatRupiah(produk.harga);
+      if (produk.ketersediaan === "Habis") {
+        opsi.disabled = true;
+        opsi.textContent += " (habis)";
+      }
+      paketSelect.append(opsi);
+    });
+  } catch (error) {
+    estimasi.textContent = "Daftar paket tidak dapat dimuat. Muat ulang halaman.";
+  }
+}
+
+function hitungEstimasi() {
+  const produk = cariProduk();
+  const jumlah = Number(jumlahInput.value);
+
+  if (!produk || !Number.isInteger(jumlah) || jumlah < 1) {
+    estimasi.textContent = "Pilih paket dan isi jumlah porsi untuk melihat estimasi biaya.";
+    return;
+  }
+
+  let teks = `Estimasi: ${jumlah} x ${formatRupiah(produk.harga)} = ${formatRupiah(produk.harga * jumlah)}.`;
+  if (jumlah < produk.minPorsi) {
+    teks += ` Perhatian: minimal pemesanan paket ini ${produk.minPorsi} porsi.`;
+  }
+  estimasi.textContent = teks;
+}
+
+paketSelect.addEventListener("change", hitungEstimasi);
+jumlahInput.addEventListener("input", hitungEstimasi);
 
 function getFieldError(field) {
   const validity = field.validity;
@@ -151,7 +206,10 @@ function muatPreferensi() {
   }
 }
 
-muatPreferensi();
+muatPaket().then(() => {
+  muatPreferensi();
+  hitungEstimasi();
+});
 
 const tombolHapus = document.querySelector("#hapus-preferensi");
 
@@ -166,6 +224,7 @@ function hapusPreferensi() {
     kotak.checked = false;
   });
 
+  hitungEstimasi();
   statusPreferensi.textContent = "Preferensi dihapus.";
 }
 

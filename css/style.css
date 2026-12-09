@@ -753,3 +753,9 @@ section:has(h2) {
 .accordion-button:hover {
   background-color: #dfe8f4;
 }
+
+.estimasi {
+  margin-block: var(--space-3);
+  font-weight: 700;
+  color: var(--color-primary-strong);
+}

@@ -54,15 +54,20 @@
 
                     <div class="field">
                         <label for="paket">Paket yang diminati</label>
-                                                <select id="paket" name="paket" required aria-describedby="paket-error">
+                        <select id="paket" name="paket" required aria-describedby="paket-error">
                             <option value="">Pilih paket</option>
-                            <option value="harian">Nasi kotak harian</option>
-                            <option value="prasmanan">Paket prasmanan</option>
-                            <option value="tester">Paket tester</option>
                         </select>
                         <p id="paket-error" class="field-error" aria-live="polite"></p> 
                     </div>
+                    
+                    <div class="field">
+                        <label for="jumlah">Jumlah porsi</label>
+                        <input id="jumlah" name="jumlah" type="number" min="1" step="1" inputmode="numeric"
+                               required aria-describedby="jumlah-error" />
+                        <p id="jumlah-error" class="field-error" aria-live="polite"></p>
+                    </div>
                 </div>
+                <p id="estimasi" class="estimasi" aria-live="polite">Pilih paket dan isi jumlah porsi untuk melihat estimasi biaya.</p>
 
                 <fieldset aria-describedby="topik-error">
                     <legend>Topik pertanyaan</legend>
