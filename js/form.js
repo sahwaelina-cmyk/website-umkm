@@ -2,7 +2,7 @@ const form = document.querySelector("#form-kontak");
 const preview = document.querySelector("#preview-form");
 
 const formFeedback = document.querySelector("#form-feedback");
-const fields = ["nama", "email", "telepon", "paket", "pesan", "setuju"].map((id) => document.querySelector(`#${id}`));
+const fields = ["nama", "email", "telepon", "paket", "jumlah", "pesan", "setuju"].map((id) => document.querySelector(`#${id}`));
 const topikInputs = document.querySelectorAll('input[name="topik"]');
 const waktuInputs = document.querySelectorAll('input[name="waktu"]');
 const DATA_URL = "data/products.json";
@@ -58,7 +58,13 @@ function hitungEstimasi() {
   estimasi.textContent = teks;
 }
 
-paketSelect.addEventListener("change", hitungEstimasi);
+paketSelect.addEventListener("change", () => {
+  hitungEstimasi();
+  if (jumlahInput.value) {
+    validasiField(jumlahInput);
+  }
+});
+
 jumlahInput.addEventListener("input", hitungEstimasi);
 
 function getFieldError(field) {
@@ -71,6 +77,17 @@ function getFieldError(field) {
   if (validity.typeMismatch) return "Format data belum sesuai.";
   if (validity.tooShort) return `Isi minimal ${field.minLength} karakter.`;
   if (validity.patternMismatch) return "Format belum sesuai contoh yang diminta.";
+
+  if (field.id === "jumlah") {
+    const jumlah = Number(field.value);
+    const produk = cariProduk();
+    if (!Number.isInteger(jumlah) || jumlah < 1) {
+      return "Masukkan jumlah porsi berupa angka bulat, minimal 1.";
+    }
+    if (produk && jumlah < produk.minPorsi) {
+      return `${produk.nama} minimal ${produk.minPorsi} porsi.`;
+    }
+  }
 
   return "";
 }
@@ -124,37 +141,41 @@ waktuInputs.forEach((input) => {
 });
 
 form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    let semuaValid = true;
-    fields.forEach((field) => {
-        if (!validasiField(field)) semuaValid = false;
-    });
+  let semuaValid = true;
+  fields.forEach((field) => {
+    if (!validasiField(field)) semuaValid = false;
+  });
 
-    const topikValid = validasiRadio(topikInputs, "topik-error", "Pilih topik pertanyaan.");
-    const waktuValid = validasiRadio(waktuInputs, "waktu-error", "Pilih waktu untuk dihubungi.");
+  const topikValid = validasiRadio(topikInputs, "topik-error", "Pilih topik pertanyaan.");
+  const waktuValid = validasiRadio(waktuInputs, "waktu-error", "Pilih waktu untuk dihubungi.");
 
-    if (!semuaValid || !topikValid || !waktuValid || !form.checkValidity()) {
-        formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
-        formFeedback.classList.remove("success");
-        preview.textContent = "Data form akan muncul setelah tombol dikirim.";
-        form.querySelector("input:invalid, select:invalid, textarea:invalid")?.focus();
-        return;
-    }
+  if (!semuaValid || !topikValid || !waktuValid || !form.checkValidity()) {
+    formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
+    formFeedback.classList.remove("success");
+    preview.textContent = "Data form akan muncul setelah tombol dikirim.";
+    form.querySelector("input:invalid, select:invalid, textarea:invalid")?.focus();
+    return;
+  }
 
     const data = new FormData(form);
+    const produk = cariProduk();
+    const jumlah = Number(data.get("jumlah"));
     preview.textContent = [
         `Nama: ${data.get("nama")}`,
         `Email: ${data.get("email")}`,
         `WhatsApp: ${data.get("telepon")}`,
-        `Paket: ${data.get("paket")}`,
+        `Paket: ${produk ? produk.nama : data.get("paket")}`,
+        `Jumlah porsi: ${jumlah}`,
+        `Estimasi total: ${produk ? formatRupiah(produk.harga * jumlah) : "-"}`,
         `Topik: ${data.get("topik")}`,
         `Waktu: ${data.get("waktu")}`,
         `Pesan: ${data.get("pesan")}`,
     ].join("\n");
 
-    formFeedback.textContent = "Form valid. Preview berhasil dibuat.";
-    formFeedback.classList.add("success");
+  formFeedback.textContent = "Form valid. Preview berhasil dibuat.";
+  formFeedback.classList.add("success");
 });
 
 const STORAGE_KEY = "dapur-mak-win-preferensi-kontak";
