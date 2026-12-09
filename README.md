@@ -26,7 +26,7 @@ Data pada website (produk, harga, nomor WhatsApp) bersifat dummy untuk keperluan
 
 - Navigasi konsisten di semua halaman, dengan menu hamburger pada layar kecil (`js/nav.js`).
 - Layout responsif mobile-first dengan CSS Grid dan Flexbox, memakai design token (CSS variables).
-- Katalog produk dimuat dengan `fetch` dan `async/await` dari `data/products.json`, lengkap dengan status loading, berhasil, kosong, dan gagal (`js/catalog-api.js`).
+- Katalog produk dimuat dengan `fetch` dan `async/await` dari `data/products.json`, lengkap dengan status loading, berhasil, kosong, dan gagal (`js/catalog-api.js`). Tiap kartu menampilkan harga, minimal pemesanan (`minPorsi`), dan ketersediaan (`ketersediaan`).
 - Filter produk berdasarkan kategori, termasuk tampilan kosong jika kategori belum punya produk.
 - Form kontak dengan validasi yang aksesibel: pesan error per kolom, `aria-describedby`, dan validasi saat fokus meninggalkan kolom (`js/form.js`).
 - Preferensi kontak disimpan di `localStorage` dan bisa dihapus.
@@ -34,6 +34,8 @@ Data pada website (produk, harga, nomor WhatsApp) bersifat dummy untuk keperluan
 - Accordion FAQ memakai Bootstrap 5.
 - Audio suasana dapur dengan `controls`, teks penjelas, dan teks fallback.
 - HTML semantik: landmark, heading berurutan, `alt` pada gambar, dan skip link.
+- Tombol filter produk memakai `aria-pressed` agar statusnya terbaca pembaca layar, dan jumlah hasil diumumkan lewat `aria-live`.
+- Favicon dan meta description pada kelima halaman, serta palet warna biru lembut yang tetap lolos kontras Lighthouse.
 
 ## Teknologi
 
@@ -56,8 +58,7 @@ website-umkm/
 │   ├── nav.js          # menu hamburger
 │   ├── catalog-api.js  # katalog produk dari JSON (produk.html)
 │   ├── form.js         # validasi form dan preferensi (kontak.html)
-│   ├── script.js       # tombol promo (index.html)
-│   └── app.js          # latihan JavaScript dasar dari P09 dan P10
+│   └── app.js          # tombol promo (index.html)
 ├── data/
 │   └── products.json
 └── assets/
@@ -92,6 +93,7 @@ Proyek dikembangkan bertahap dan riwayat Git dipertahankan. Beberapa tonggak pen
 - P13: katalog dimuat dari JSON dengan `fetch`.
 - P14: integrasi Bootstrap 5 secara selektif.
 - Perbaikan sesuai masukan dosen: navbar konsisten, validasi saat fokus hilang, audio galeri, dan menu hamburger (commit `2e4083b`).
+- Penyempurnaan UAS: katalog diperkaya data katering (minimal pesan dan ketersediaan), tombol filter diberi `aria-pressed`, favicon dan meta description ditambahkan, serta palet warna diganti menjadi biru lembut.
 
 **Commit versi final P15:** `5b9126e`
 
@@ -110,17 +112,16 @@ Proyek dikembangkan bertahap dan riwayat Git dipertahankan. Beberapa tonggak pen
 
 LCP turun dari 10,0 detik menjadi 2,9 detik.
 
-**Perbaikan yang dikerjakan:** kompres tiga foto (nasi-kotak, proses-masak, jajan-pasar) dari sekitar 4,6 MB menjadi sekitar 725 KB tanpa mengubah nama file dan rasio gambar.
+Pada tahap UAS, Lighthouse Accessibility diuji ulang di Beranda dan Produk (Live Server, Mobile) setelah palet warna diganti: skor tetap 100 pada keduanya.
+
+**Perbaikan yang dikerjakan:** kompres tiga foto (nasi-kotak, proses-masak, jajan-pasar) dari sekitar 4,6 MB menjadi sekitar 725 KB tanpa mengubah nama file dan rasio gambar. Pada tahap UAS ditambahkan favicon dan meta description di kelima halaman.
 
 **Isu yang belum diperbaiki:**
 - Cache lifetimes: pengaturan cache ada di server GitHub Pages dan tidak bisa diubah dari proyek.
-- favicon.ico 404 (error Console, memengaruhi Best Practices 96).
-- Belum ada meta description (memengaruhi SEO 91).
+- Catatan Info dari Chrome DevTools tentang `loading="lazy"` pada satu gambar produk. Ini bukan error, karena gambarnya sudah memiliki `width`, `height`, dan `alt`.
 
 ## Keterbatasan
 
 - Data produk, harga, dan nomor WhatsApp hanya contoh (dummy).
 - Form kontak belum mengirim data ke server; hasilnya hanya ditampilkan sebagai preview.
-- Kategori "Minuman" pada filter belum memiliki produk.
-- Berkas `js/app.js` merupakan sisa latihan P09 dan P10, sedangkan katalog produk yang aktif dikelola oleh `js/catalog-api.js`.
- - Belum ada favicon dan meta description pada halaman.
+- Ketersediaan produk (`Tersedia`, `Terbatas`, `Habis`) diatur manual di `data/products.json`, bukan dari sistem stok sungguhan.
