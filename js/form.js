@@ -6,10 +6,6 @@ const fields = ["nama", "email", "telepon", "paket", "pesan", "setuju"].map((id)
 const topikInputs = document.querySelectorAll('input[name="topik"]');
 const waktuInputs = document.querySelectorAll('input[name="waktu"]');
 
-console.log("Form:", form);
-console.log("Fields:", fields);
-console.log("Radio topik:", topikInputs.length, "| Radio waktu:", waktuInputs.length);
-
 function getFieldError(field) {
   const validity = field.validity;
 
@@ -87,7 +83,6 @@ form.addEventListener("submit", (event) => {
         formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
         formFeedback.classList.remove("success");
         preview.textContent = "Data form akan muncul setelah tombol dikirim.";
-        form.reportValidity();
         form.querySelector("input:invalid, select:invalid, textarea:invalid")?.focus();
         return;
     }
@@ -122,8 +117,12 @@ function simpanPreferensi() {
     updatedAt: new Date().toISOString(),
   };
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(preferensi));
-  statusPreferensi.textContent = "Preferensi disimpan.";
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(preferensi));
+    statusPreferensi.textContent = "Preferensi disimpan.";
+  } catch (error) {
+    statusPreferensi.textContent = "Preferensi tidak dapat disimpan di browser ini.";
+  }
 }
 
 tombolSimpan.addEventListener("click", simpanPreferensi);
