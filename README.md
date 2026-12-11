@@ -36,6 +36,7 @@ Data pada website (produk, harga, nomor WhatsApp) bersifat dummy untuk keperluan
 - HTML semantik: landmark, heading berurutan, `alt` pada gambar, dan skip link.
 - Tombol filter produk memakai `aria-pressed` agar statusnya terbaca pembaca layar, dan jumlah hasil diumumkan lewat `aria-live`.
 - Favicon dan meta description pada kelima halaman, serta palet warna biru lembut yang tetap lolos kontras Lighthouse.
+- Estimasi biaya pesanan di halaman Kontak: opsi paket dimuat dari `data/products.json`, total dihitung dari harga x jumlah porsi, dan jumlah divalidasi terhadap `minPorsi` paket (`js/form.js`).
 
 ## Teknologi
 
@@ -83,6 +84,13 @@ Gunakan Live Server atau server lokal lain, bukan membuka file langsung, karena 
 - **Foto produk dan galeri:** seluruhnya dari Pexels (Pexels License): `nasi-kotak.jpg` oleh Roy Renomeron, `proses-masak.jpg` oleh tahaasamett, dan `jajan-pasar.jpg` oleh Syam Arif.
 - **Ikon:** Bootstrap Icons (lisensi MIT)
 
+## Pengembangan Mandiri UAS
+
+- Identitas visual baru (palet biru) menggantikan palet contoh.
+- Data disesuaikan untuk katering: `minPorsi` dan `ketersediaan`, plus kategori Minuman.
+- Estimasi biaya pesanan: pelanggan memilih paket dan jumlah porsi, total dihitung otomatis, dan jumlah di bawah minimal ditolak dengan pesan error yang aksesibel.
+- Aksesibilitas tambahan: `aria-pressed` pada filter dan `aria-live` pada ringkasan hasil.
+
 ## Riwayat Pengembangan
 
 Proyek dikembangkan bertahap dan riwayat Git dipertahankan. Beberapa tonggak penting:
@@ -93,7 +101,7 @@ Proyek dikembangkan bertahap dan riwayat Git dipertahankan. Beberapa tonggak pen
 - P13: katalog dimuat dari JSON dengan `fetch`.
 - P14: integrasi Bootstrap 5 secara selektif.
 - Perbaikan sesuai masukan dosen: navbar konsisten, validasi saat fokus hilang, audio galeri, dan menu hamburger (commit `2e4083b`).
-- Penyempurnaan UAS: katalog diperkaya data katering (minimal pesan dan ketersediaan), tombol filter diberi `aria-pressed`, favicon dan meta description ditambahkan, serta palet warna diganti menjadi biru lembut.
+- Penyempurnaan UAS: katalog diperkaya data katering (minimal pesan dan ketersediaan), tombol filter diberi `aria-pressed`, favicon dan meta description ditambahkan, palet warna diganti menjadi biru lembut, serta estimasi biaya pesanan dengan validasi minimal porsi.
 
 **Commit versi final P15:** `5b9126e`
 
@@ -124,4 +132,4 @@ Pada tahap UAS, Lighthouse Accessibility diuji ulang di Beranda dan Produk (Live
 
 - Data produk, harga, dan nomor WhatsApp hanya contoh (dummy).
 - Form kontak belum mengirim data ke server; hasilnya hanya ditampilkan sebagai preview.
-- Ketersediaan produk (`Tersedia`, `Terbatas`, `Habis`) diatur manual di `data/products.json`, bukan dari sistem stok sungguhan.
+- Ketersediaan produk (`Tersedia`, `Habis`) diatur manual di `data/products.json`, bukan dari sistem stok sungguhan. Estimasi biaya hanya perkiraan dan tidak mengirim pesanan ke server. Dapur Mak Win adalah usaha rekaan untuk keperluan UAS.

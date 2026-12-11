@@ -765,3 +765,7 @@ section:has(h2) {
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+caption {
+  caption-side: top;
+}
