@@ -103,7 +103,7 @@ Proyek dikembangkan bertahap dan riwayat Git dipertahankan. Beberapa tonggak pen
 - Perbaikan sesuai masukan dosen: navbar konsisten, validasi saat fokus hilang, audio galeri, dan menu hamburger (commit `2e4083b`).
 - Penyempurnaan UAS: katalog diperkaya data katering (minimal pesan dan ketersediaan), tombol filter diberi `aria-pressed`, favicon dan meta description ditambahkan, palet warna diganti menjadi biru lembut, serta estimasi biaya pesanan dengan validasi minimal porsi.
 
-**Commit versi final P15:** `5b9126e`
+**Commit final UAS:** `267ac03`
 
 ## Catatan Pengujian
 
