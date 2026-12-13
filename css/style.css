@@ -665,7 +665,12 @@ section:has(h2) {
 }
 
 
-/* ===== P07: menu hamburger (mobile-first) ===== */
+/* ===== P07: menu hamburger gaya kartu (mobile-first) ===== */
+
+/* Header jadi acuan posisi panel menu */
+.site-header {
+  position: relative;
+}
 
 /* Dasar (layar sempit): nama usaha dan tombol sebaris, menu tersembunyi */
 .nav {
@@ -679,19 +684,49 @@ section:has(h2) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-1) var(--space-2);
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
 }
 
+/* Panel menu: kartu putih melayang di bawah header */
 .nav .nav-menu {
   display: none;
-  flex-basis: 100%;
+  position: absolute;
+  top: 100%;
+  left: var(--space-3);
+  right: var(--space-3);
+  z-index: 100;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .nav .nav-menu.is-open {
   display: flex;
 }
 
-/* Mulai 42rem: tombol hilang, menu selalu tampil seperti semula */
+/* Item besar supaya mudah ditekan; halaman aktif tetap berlatar biru pucat */
+.nav .nav-menu a {
+  display: block;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav .nav-menu a:hover,
+.nav .nav-menu a:focus-visible {
+  background: #dfe8f4;
+}
+
+/* Mulai 42rem: tombol hilang, menu kembali jadi baris link biasa */
 @media (min-width: 42rem) {
   .nav {
     flex-direction: column;
@@ -706,7 +741,20 @@ section:has(h2) {
 
   .nav .nav-menu {
     display: flex;
-    flex-basis: auto;
+    position: static;
+    flex-direction: row;
+    gap: var(--space-2);
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .nav .nav-menu a {
+    padding: var(--space-1) var(--space-2);
+    font-size: 1rem;
   }
 }
 
@@ -768,4 +816,15 @@ section:has(h2) {
 
 caption {
   caption-side: top;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
 }

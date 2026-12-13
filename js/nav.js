@@ -19,4 +19,15 @@ function bukaTutupMenu() {
 
 if (tombolMenu && menuUtama) {
   tombolMenu.addEventListener("click", bukaTutupMenu);
+
+  // Tutup menu dengan tombol Escape, hanya kalau menu sedang terbuka
+  document.addEventListener("keydown", function (event) {
+    const sedangTerbuka = menuUtama.classList.contains("is-open");
+
+    if (event.key === "Escape" && sedangTerbuka) {
+      menuUtama.classList.remove("is-open");
+      tombolMenu.setAttribute("aria-expanded", "false");
+      tombolMenu.focus();
+    }
+  });
 }
