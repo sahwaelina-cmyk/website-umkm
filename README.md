@@ -120,7 +120,7 @@ Proyek dikembangkan bertahap dan riwayat Git dipertahankan. Beberapa tonggak pen
 - Penyempurnaan UAS: katalog diperkaya data katering (minimal pesan dan ketersediaan), tombol filter diberi `aria-pressed`, favicon dan meta description ditambahkan, palet warna diganti menjadi biru lembut, serta estimasi biaya pesanan dengan validasi minimal porsi, foto produk di katalog, dan perapian footer serta menu.
 - `js/script.js` dan kode latihan lama di `js/app.js` dihapus, lalu `js/app.js` diisi ulang hanya dengan kode tombol promo pada commit `7114ee8`. Kode lamanya masih ada di Git history, misalnya lewat `git show 7114ee8^:js/app.js`.
 
-**Commit final UAS:** `ISI_HASH_DI_SINI`
+**Commit final UAS:** `bbe6630`
 
 ## Catatan Debugging
 
