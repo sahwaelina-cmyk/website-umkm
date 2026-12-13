@@ -31,6 +31,15 @@ function createProductCard(product) {
   const card = document.createElement("div");
   card.className = "card h-100 shadow-sm";
 
+  // Foto produk: lazy load, width dan height menjaga rasio sebelum gambar tampil
+  const foto = document.createElement("img");
+  foto.className = "card-img-top product-photo";
+  foto.src = product.foto;
+  foto.alt = product.alt;
+  foto.width = 800;
+  foto.height = 600;
+  foto.loading = "lazy";
+
   const body = document.createElement("div");
   body.className = "card-body d-flex flex-column gap-2";
 
@@ -64,7 +73,7 @@ function createProductCard(product) {
   ketersediaan.textContent = "Ketersediaan: " + product.ketersediaan;
 
   body.append(kategori, nama, deskripsi, harga, minPesan, ketersediaan);
-  card.append(body);
+  card.append(foto, body);
   kolom.append(card);
   return kolom;
 }

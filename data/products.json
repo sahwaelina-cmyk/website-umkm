@@ -7,7 +7,9 @@
     "minPorsi": 10,
     "ketersediaan": "Tersedia",
     "unggulan": true,
-    "deskripsi": "Menu lengkap dengan lauk dan sayur, cocok untuk acara kantor."
+    "deskripsi": "Menu lengkap dengan lauk dan sayur, cocok untuk acara kantor.",
+    "foto": "assets/images/nasi-kotak.jpg",
+    "alt": "Nasi kotak katering dengan nasi, sayur, dan lauk siap disajikan"
   },
   {
     "id": "paket-prasmanan",
@@ -17,7 +19,9 @@
     "minPorsi": 20,
     "ketersediaan": "Tersedia",
     "unggulan": false,
-    "deskripsi": "Cocok untuk hajatan dan arisan, minimal pemesanan 20 porsi."
+    "deskripsi": "Cocok untuk hajatan dan arisan, minimal pemesanan 20 porsi.",
+    "foto": "assets/images/prasmanan.jpg",
+    "alt": "Hidangan prasmanan di wadah pemanas stainless berisi bola telur bumbu merah, tumisan sayur, dan mi goreng"
   },
   {
     "id": "paket-jajan-pasar",
@@ -27,7 +31,9 @@
     "minPorsi": 5,
     "ketersediaan": "Habis",
     "unggulan": false,
-    "deskripsi": "Satu dus berisi 10 jajan pasar untuk suguhan pertemuan santai."
+    "deskripsi": "Satu dus berisi 10 jajan pasar untuk suguhan pertemuan santai.",
+    "foto": "assets/images/jajan-pasar.jpg",
+    "alt": "Aneka jajan pasar tradisional dalam satu wadah"  
   },
   {
     "id": "paket-tester",
@@ -37,7 +43,9 @@
     "minPorsi": 1,
     "ketersediaan": "Tersedia",
     "unggulan": true,
-    "deskripsi": "Paket kecil untuk mencoba menu Dapur Mak Win bagi pelanggan baru."
+    "deskripsi": "Paket kecil untuk mencoba menu Dapur Mak Win bagi pelanggan baru.",
+    "foto": "assets/images/paket-tester.jpg",
+    "alt": "Nasi putih dengan ayam goreng bumbu kunyit dan irisan timun dalam kotak putih beralas kertas cokelat"
   },
   {
     "id": "es-teh-manis",
@@ -47,6 +55,8 @@
     "minPorsi": 20,
     "ketersediaan": "Tersedia",
     "unggulan": false,
-    "deskripsi": "Teh manis dingin dalam gelas plastik, pelengkap nasi kotak dan prasmanan."
-  }
+    "deskripsi": "Teh manis dingin dalam gelas plastik, pelengkap nasi kotak dan prasmanan.",
+    "foto": "assets/images/es-teh-manis.jpg",
+    "alt": "Segelas es teh manis dengan es batu dalam gelas plastik bertutup"
+  }  
 ]
